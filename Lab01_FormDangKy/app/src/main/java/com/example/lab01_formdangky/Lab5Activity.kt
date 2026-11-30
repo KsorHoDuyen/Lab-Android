@@ -9,8 +9,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -50,18 +51,49 @@ class Lab5Activity : ComponentActivity() {
 fun Lab5Screen() {
     val context = LocalContext.current
 
-    val sampleCourses = listOf(
-        Course(1, "Lập trình Android - Kotlin", "Thực hành thiết kế giao diện & UI State"),
-        Course(2, "Lập trình Web với React", "Dựng giao diện Component & State management"),
-        Course(3, "Cơ sở dữ liệu SQL", "Truy vấn và quản lý cơ sở dữ liệu")
-    )
+    val sampleCourses = remember {
+        listOf(
+            Course(1, "Lập trình Android - Kotlin", "Thực hành thiết kế giao diện & UI State"),
+            Course(2, "Lập trình Web với React", "Dựng giao diện Component & State management"),
+            Course(3, "Cơ sở dữ liệu SQL", "Truy vấn và quản lý cơ sở dữ liệu")
+        )
+    }
 
     var uiState by remember { mutableStateOf<CourseUiState>(CourseUiState.Success(sampleCourses)) }
+    var showMenu by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Lab 5: Quản lý UI State") }
+                title = { Text("Lab 5: Quản lý UI State") },
+                navigationIcon = {
+                    Box {
+                        IconButton(onClick = { showMenu = true }) {
+                            Icon(Icons.Default.Menu, contentDescription = "Menu")
+                        }
+                        DropdownMenu(
+                            expanded = showMenu,
+                            onDismissRequest = { showMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("Theme và Dark Mode (Lab 4)") },
+                                onClick = {
+                                    showMenu = false
+                                    val intent = Intent(context, Lab4ThemeActivity::class.java)
+                                    context.startActivity(intent)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("ViewModel & StateFlow (Lab 6)") },
+                                onClick = {
+                                    showMenu = false
+                                    val intent = Intent(context, Lab6CourseActivity::class.java)
+                                    context.startActivity(intent)
+                                }
+                            )
+                        }
+                    }
+                }
             )
         },
         bottomBar = {
@@ -73,19 +105,17 @@ fun Lab5Screen() {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Hoàn thành chuỗi Labs!", style = MaterialTheme.typography.bodyMedium)
+                    Text("Lab 5 hoàn thành", style = MaterialTheme.typography.bodyMedium)
                     Button(
                         onClick = {
-                            Toast.makeText(context, "Trở về Lab 1 (Form đăng ký)", Toast.LENGTH_SHORT).show()
-                            val intent = Intent(context, MainActivity::class.java).apply {
-                                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
-                            }
+                            Toast.makeText(context, "Đang chuyển sang Lab 6...", Toast.LENGTH_SHORT).show()
+                            val intent = Intent(context, Lab6CourseActivity::class.java)
                             context.startActivity(intent)
                         }
                     ) {
-                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Text("Sang Lab 6")
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Về Lab 1")
+                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                     }
                 }
             }
@@ -127,7 +157,9 @@ fun Lab5Screen() {
             Spacer(modifier = Modifier.height(24.dp))
 
             Box(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
                 contentAlignment = Alignment.Center
             ) {
                 when (val state = uiState) {

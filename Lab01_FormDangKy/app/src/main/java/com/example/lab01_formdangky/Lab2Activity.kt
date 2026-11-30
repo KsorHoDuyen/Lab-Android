@@ -37,8 +37,8 @@ class Lab2Activity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val newUserName = intent.getStringExtra(MainActivity.EXTRA_USER_NAME)
-        val newUserEmail = intent.getStringExtra(MainActivity.EXTRA_USER_EMAIL)
+        val newUserName = intent.getStringExtra(Lab1Activity.EXTRA_USER_NAME)
+        val newUserEmail = intent.getStringExtra(Lab1Activity.EXTRA_USER_EMAIL)
 
         setContent {
             MaterialTheme {
@@ -93,7 +93,15 @@ fun StudentListScreen(newUserName: String?, newUserEmail: String?) {
                             onDismissRequest = { showMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Theme và Dark Mode") },
+                                text = { Text("Form Đăng ký (Lab 1)") },
+                                onClick = {
+                                    showMenu = false
+                                    val intent = Intent(context, Lab1Activity::class.java)
+                                    context.startActivity(intent)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Theme và Dark Mode (Lab 4)") },
                                 onClick = {
                                     showMenu = false
                                     val intent = Intent(context, Lab4ThemeActivity::class.java)
@@ -113,6 +121,14 @@ fun StudentListScreen(newUserName: String?, newUserEmail: String?) {
                                 onClick = {
                                     showMenu = false
                                     val intent = Intent(context, Lab5Activity::class.java)
+                                    context.startActivity(intent)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("ViewModel & StateFlow (Lab 6)") },
+                                onClick = {
+                                    showMenu = false
+                                    val intent = Intent(context, Lab6CourseActivity::class.java)
                                     context.startActivity(intent)
                                 }
                             )

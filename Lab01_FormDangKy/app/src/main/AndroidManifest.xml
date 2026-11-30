@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Lab01_FormDangKy">
 
-        <!-- Màn hình chính (Lab 1: Form Đăng ký) -->
+        <!-- Màn hình khởi chạy chính (Trỏ đến Lab1Activity) -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -21,6 +21,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Khai báo Lab 1 -->
+        <activity
+            android:name=".Lab1Activity"
+            android:exported="true" />
 
         <!-- Khai báo Lab 2 -->
         <activity
@@ -43,6 +48,11 @@
         <!-- Khai báo Lab 5 -->
         <activity
             android:name=".Lab5Activity"
+            android:exported="true" />
+
+        <!-- Khai báo Lab 6 -->
+        <activity
+            android:name=".Lab6CourseActivity"
             android:exported="true" />
 
     </application>
