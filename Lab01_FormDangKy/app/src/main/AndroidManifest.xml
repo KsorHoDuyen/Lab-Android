@@ -55,6 +55,12 @@
             android:name=".Lab6CourseActivity"
             android:exported="true" />
 
+        <!-- Khai báo Lab 7 -->
+        <activity
+            android:name=".Lab7ExpenseActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

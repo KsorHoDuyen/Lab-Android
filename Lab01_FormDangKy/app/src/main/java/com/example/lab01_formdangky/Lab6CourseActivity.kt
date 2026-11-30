@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
@@ -92,6 +93,14 @@ fun CourseViewModelScreen(viewModel: CourseViewModel = viewModel()) {
                                     context.startActivity(intent)
                                 }
                             )
+                            DropdownMenuItem(
+                                text = { Text("Quản lý khoản chi (Lab 7)") },
+                                onClick = {
+                                    showMenu = false
+                                    val intent = Intent(context, Lab7ExpenseActivity::class.java)
+                                    context.startActivity(intent)
+                                }
+                            )
                         }
                     }
                 }
@@ -109,16 +118,14 @@ fun CourseViewModelScreen(viewModel: CourseViewModel = viewModel()) {
                     Text("StateFlow & ViewModel", style = MaterialTheme.typography.bodyMedium)
                     Button(
                         onClick = {
-                            Toast.makeText(context, "Trở về Lab 1 (Form đăng ký)", Toast.LENGTH_SHORT).show()
-                            val intent = Intent(context, MainActivity::class.java).apply {
-                                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
-                            }
+                            Toast.makeText(context, "Đang chuyển sang Lab 7...", Toast.LENGTH_SHORT).show()
+                            val intent = Intent(context, Lab7ExpenseActivity::class.java)
                             context.startActivity(intent)
                         }
                     ) {
-                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Text("Sang Lab 7")
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Về Lab 1")
+                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                     }
                 }
             }
