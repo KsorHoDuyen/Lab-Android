@@ -1,5 +1,6 @@
 package com.example.lab01_formdangky
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -23,18 +24,29 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-data class Student(val id: Int, val name: String, val major: String)
+data class Student(
+    val id: Int,
+    val name: String,
+    val major: String,
+    val email: String = "sv@example.com",
+    val phone: String = "0123 456 789",
+    val isNew: Boolean = false
+)
 
 class Lab2Activity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val newUserName = intent.getStringExtra(MainActivity.EXTRA_USER_NAME)
+        val newUserEmail = intent.getStringExtra(MainActivity.EXTRA_USER_EMAIL)
+
         setContent {
             MaterialTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    StudentListScreen()
+                    StudentListScreen(newUserName = newUserName, newUserEmail = newUserEmail)
                 }
             }
         }
@@ -43,17 +55,25 @@ class Lab2Activity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StudentListScreen() {
+fun StudentListScreen(newUserName: String?, newUserEmail: String?) {
     val context = LocalContext.current
 
-    val studentList = listOf(
-        Student(1, "Nguyễn Văn An", "Công nghệ thông tin"),
-        Student(2, "Trần Thị Bích", "Công nghệ thông tin"),
-        Student(3, "Lê Hoàng Minh", "Công nghệ thông tin"),
-        Student(4, "Phạm Văn Nam", "An toàn thông tin")
-    )
+    val studentList = remember {
+        val list = mutableListOf(
+            Student(1, "Nguyễn Văn An", "Công nghệ thông tin", "an.nguyen@example.com", "0123 456 789"),
+            Student(2, "Trần Thị Bích", "Công nghệ thông tin", "bich.tran@example.com", "0987 654 321"),
+            Student(3, "Lê Hoàng Minh", "Công nghệ thông tin", "minh.le@example.com", "0912 345 678"),
+            Student(4, "Phạm Văn Nam", "An toàn thông tin", "nam.pham@example.com", "0933 111 222")
+        )
+        if (!newUserName.isNullOrBlank()) {
+            val email = if (!newUserEmail.isNullOrBlank()) newUserEmail else "new.user@example.com"
+            list.add(0, Student(0, newUserName, "Công nghệ thông tin", email, "0999 888 777", isNew = true))
+        }
+        list
+    }
 
     var searchQuery by remember { mutableStateOf("") }
+    var showMenu by remember { mutableStateOf(false) }
 
     val filteredStudents = studentList.filter {
         it.name.contains(searchQuery, ignoreCase = true)
@@ -64,8 +84,39 @@ fun StudentListScreen() {
             TopAppBar(
                 title = { Text("Danh sách sinh viên", color = Color.White) },
                 navigationIcon = {
-                    IconButton(onClick = { /* Mở menu */ }) {
-                        Icon(Icons.Default.Menu, contentDescription = "Menu", tint = Color.White)
+                    Box {
+                        IconButton(onClick = { showMenu = true }) {
+                            Icon(Icons.Default.Menu, contentDescription = "Menu", tint = Color.White)
+                        }
+                        DropdownMenu(
+                            expanded = showMenu,
+                            onDismissRequest = { showMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("Theme và Dark Mode") },
+                                onClick = {
+                                    showMenu = false
+                                    val intent = Intent(context, Lab4ThemeActivity::class.java)
+                                    context.startActivity(intent)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Intent List - Detail (Lab 3)") },
+                                onClick = {
+                                    showMenu = false
+                                    val intent = Intent(context, Lab3Activity::class.java)
+                                    context.startActivity(intent)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Quản lý UI State (Lab 5)") },
+                                onClick = {
+                                    showMenu = false
+                                    val intent = Intent(context, Lab5Activity::class.java)
+                                    context.startActivity(intent)
+                                }
+                            )
+                        }
                     }
                 },
                 actions = {
@@ -107,6 +158,15 @@ fun StudentListScreen() {
                 items(filteredStudents, key = { it.id }) { student ->
                     StudentCard(student = student) { clickedStudent ->
                         Toast.makeText(context, "Xem chi tiết: ${clickedStudent.name}", Toast.LENGTH_SHORT).show()
+
+                        val intent = Intent(context, Lab3DetailActivity::class.java).apply {
+                            putExtra(Lab3DetailActivity.EXTRA_STUDENT_ID, clickedStudent.id)
+                            putExtra(Lab3DetailActivity.EXTRA_STUDENT_NAME, clickedStudent.name)
+                            putExtra(Lab3DetailActivity.EXTRA_STUDENT_MAJOR, clickedStudent.major)
+                            putExtra(Lab3DetailActivity.EXTRA_STUDENT_EMAIL, clickedStudent.email)
+                            putExtra(Lab3DetailActivity.EXTRA_STUDENT_PHONE, clickedStudent.phone)
+                        }
+                        context.startActivity(intent)
                     }
                 }
             }
@@ -135,7 +195,7 @@ fun StudentCard(student: Student, onDetailClick: (Student) -> Unit) {
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = student.name.takeLast(1).uppercase(), // Hoặc lấy ký tự đầu: student.name.first().toString()
+                    text = student.name.firstOrNull()?.toString()?.uppercase() ?: "S",
                     color = Color.White,
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp
@@ -164,7 +224,7 @@ fun StudentCard(student: Student, onDetailClick: (Student) -> Unit) {
             OutlinedButton(
                 onClick = { onDetailClick(student) }
             ) {
-                Text("Xem chi tiết >", fontSize = 12.sp)
+                Text("Xem chi tiết", fontSize = 12.sp)
             }
         }
     }

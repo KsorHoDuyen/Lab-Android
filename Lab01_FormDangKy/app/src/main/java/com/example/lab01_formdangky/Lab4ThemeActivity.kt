@@ -1,21 +1,25 @@
 package com.example.lab01_formdangky
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 private val LightColors = lightColorScheme(
@@ -62,10 +66,12 @@ fun Lab4AppRoot() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ThemeDemoScreen(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
+    val context = LocalContext.current
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Giao diện & Theme") },
+                title = { Text("Giao diện & Theme (Lab 4)") },
                 actions = {
                     IconButton(onClick = {}) {
                         Icon(Icons.Default.MoreVert, contentDescription = "Menu")
@@ -94,7 +100,7 @@ fun ThemeDemoScreen(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Home, // Hoặc icon mặt trăng tương đương
+                        imageVector = Icons.Default.Home,
                         contentDescription = "Moon",
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(end = 12.dp)
@@ -153,33 +159,25 @@ fun ThemeDemoScreen(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Button(
-                        onClick = {},
-                        shape = RoundedCornerShape(8.dp)
-                    ) {
-                        Text("HÀNH ĐỘNG")
-                    }
                 }
             }
 
-            // 4. Chú thích dưới cùng
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+            Spacer(modifier = Modifier.weight(1f))
+
+            // Nút chuyển tự động sang Lab 5 (UI State)
+            Button(
+                onClick = {
+                    Toast.makeText(context, "Đang chuyển sang Lab 5...", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(context, Lab5Activity::class.java)
+                    context.startActivity(intent)
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Default.Info,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Text("SANG LAB 5 (UI STATE)")
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    "Các thay đổi sẽ được áp dụng ngay lập tức trên toàn ứng dụng.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
             }
         }
     }

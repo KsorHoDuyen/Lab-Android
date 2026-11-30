@@ -33,7 +33,6 @@ class Lab3DetailActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Nhận dữ liệu truyền từ Lab3Activity
         val name = intent.getStringExtra(EXTRA_STUDENT_NAME) ?: "Chưa có tên"
         val major = intent.getStringExtra(EXTRA_STUDENT_MAJOR) ?: "Chưa có ngành"
         val email = intent.getStringExtra(EXTRA_STUDENT_EMAIL) ?: "Chưa có email"
@@ -46,7 +45,6 @@ class Lab3DetailActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     Column(modifier = Modifier.fillMaxSize()) {
-                        // Thanh tiêu đề TopBar có nút Back quay lại list
                         TopAppBar(
                             title = { Text("Chi tiết sinh viên") },
                             navigationIcon = {
@@ -56,7 +54,6 @@ class Lab3DetailActivity : ComponentActivity() {
                             }
                         )
 
-                        // Nội dung chi tiết
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -65,7 +62,6 @@ class Lab3DetailActivity : ComponentActivity() {
                         ) {
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            // Avatar chữ cái đầu
                             Box(
                                 modifier = Modifier
                                     .size(90.dp)
@@ -74,7 +70,7 @@ class Lab3DetailActivity : ComponentActivity() {
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = name.firstOrNull()?.toString() ?: "A",
+                                    text = name.firstOrNull()?.toString()?.uppercase() ?: "A",
                                     fontSize = 40.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -83,13 +79,11 @@ class Lab3DetailActivity : ComponentActivity() {
 
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            // Tên và Ngành
                             Text(text = name, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                             Text(text = major, fontSize = 16.sp, color = Color.Gray)
 
-                            Spacer(modifier = Modifier.height(32.dp))
+                            Spacer(modifier = Modifier.height(24.dp))
 
-                            // Thẻ thông tin Email & Phone
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
                                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
@@ -105,9 +99,8 @@ class Lab3DetailActivity : ComponentActivity() {
                                 }
                             }
 
-                            Spacer(modifier = Modifier.height(32.dp))
+                            Spacer(modifier = Modifier.height(24.dp))
 
-                            // Nút Gọi điện và Gửi email
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(16.dp)
